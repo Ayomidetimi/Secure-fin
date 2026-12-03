@@ -3,6 +3,7 @@ import User from "../models/user.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { verifyToken } from "./middleware/verifyToken.js";
+import loginLimiter from "./middleware/loginLimiter.js";
 
 
 const router = express.Router();
@@ -58,7 +59,7 @@ router.post("/register", async (req, res) => {
 
 })
 
-router.post("/login", async (req, res) => {
+router.post("/login", loginLimiter, async (req, res) => {
   const { email, password } = req.body;
 
   const user = await User.findOne({ email });
