@@ -43,7 +43,6 @@ function LoginPage() {
   return (
     <main className="secure-auth">
 
-      {/* BRAND PANEL */}
       <section className="secure-auth-visual">
 
         <header className="secure-brand">

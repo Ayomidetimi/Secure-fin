@@ -1,145 +1,237 @@
-import eyeIcon from '../../assets/eye-solid-full.svg';
-import eyeSlash from '../../assets/eye-slash-icon.png';
-import { useState } from "react";
-import './registerPage.css';
+
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import eyeIcon from '../../assets/eye-solid-full.svg';
+import eyeSlash from '../../assets/eye-slash-icon.png';
+import './registerPage.css';
 
-function RegisterPage () {
-  const [showPassword, setShowpassword] = useState(false);
-  const [showPassword2, setShowpassword2] = useState(false);
+function RegisterPage() {
+  const [showPassword, setShowPassword] = useState(false);
+  const [showPassword2, setShowPassword2] = useState(false);
+  const [userName, setUserName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [password2, setPassword2] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  const [ userName, setUserName ] = useState();
-  const [ email, setEmail ] = useState();
-  const [ password, setpassword ] = useState();
-  const [ password2, setPassword2 ] = useState();
   const navigate = useNavigate();
 
-  const passwordVisible = ()=> {
-    setShowpassword(!showPassword);
-  };
-
-  const passwordVisible2 = ()=> {
-    setShowpassword2(!showPassword2);
-  };
-
-
-  function handleSubmit(e) {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError('');
 
-    console.log("Register button clicked");
-    axios.post('http://localhost:3000/auth/register', {
-      userName: userName,
-      email: email,
-      password: password,
-      password2: password2,
-    }).then((response)=> {
-      console.log(response.data)
-      navigate("/")
-    }).catch((err) => {
-      console.log(err)
-    })
+    if (password !== password2) {
+      setError('Passwords do not match.');
+      return;
+    }
 
-  }
-  return(
-    <form className="register-page" onSubmit={handleSubmit}
-    
-    >
-        <div className="register-name-section">
-          <label htmlFor="name"   className="register-name-label"
-          >
-            Full name
-          </label>
-          <input 
-            className="register-name-input"   
-            type="text" 
-            placeholder="Enter your full name" 
-            onChange={(e)=> setUserName(e.target.value)}
-            required
-            autoComplete="name"
-          />
-        </div>
+    setLoading(true);
 
-        <div className="register-email-section">
-          <label htmlFor="Email" className="register-email-label">
-            Email Address
-          </label>
-          <input 
-            className="register-email-input" 
-            type="email" 
-            placeholder="you@example.com" 
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            autoComplete='email'
-          />
-        </div>
-        
-        <div className="create-password-section">
-          <label htmlFor="create-password"       className="register-password-label">
-            Password
-          </label>
-          <input 
-            className="register-password-input" 
-            type={showPassword? "password" : "text"} 
-            placeholder="Enter your password" 
-            onChange={(e) => setpassword(e.target.value)}
-            required
-            autoComplete='password'
-          />
-          <img 
-            src={
-              showPassword? 
-              eyeSlash : eyeIcon 
-            } 
-            className="register-password-icon" 
-            onClick={passwordVisible}
-          />
-        </div>
-        
-        <div  className="confirm-password-section">
-          <label htmlFor="confirm-password"       className="password-label">
-            Confirm Password
-          </label>
-          <input 
-            className="confirm-password-input" 
-            type={showPassword2? "password" : "text"} 
-            placeholder="Enter your password" 
-            onChange={(e) => setPassword2(e.target.value)}
-            required
-            autoComplete='password'
-          />
-          <img 
-            src={
-              showPassword2? 
-              eyeSlash : eyeIcon 
-            } 
-            className="confirm-password-icon" 
-            onClick={passwordVisible2}
-          />
-        </div>
+    try {
+      const response = await axios.post(
+        'http://localhost:3000/auth/register',
+        { userName, email, password, password2 }
+      );
 
-        <div className="terms-condition-section">
-          <span className="terms-checkbox">
-            <input type="checkbox"/>
+      console.log(response.data);
+      navigate('/');
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+        'Registration failed. Please try again.'
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="secure-auth register-auth">
+
+      {/* LEFT VISUAL PANEL */}
+      <section className="secure-auth-visual">
+
+        <header className="secure-brand">
+          <div className="secure-brand-mark">S</div>
+          <span>secure<span className="brand-highlight">fin</span></span>
+        </header>
+
+        <div className="secure-visual-content">
+          <span className="secure-eyebrow">
+            THE FUTURE OF DIGITAL BANKING
           </span>
-            I agree to the 
-          <Link 
-          className="terms-link"
-            to='/'
-          >
-            Terms & Conditions
-          </Link>
+
+          <h1>
+            Money moves.<br />
+            <span>Possibilities</span><br />
+            follow.
+          </h1>
+
+          <p>
+            Experience a smarter way to manage your money.
+            Simple financial tools, seamless transactions
+            and security at every step.
+          </p>
+
+          <div className="secure-visual-art">
+            <div className="orbit orbit-one"></div>
+            <div className="orbit orbit-two"></div>
+            <div className="orbit orbit-three"></div>
+
+            <div className="orbit-core">
+              <span>S</span>
+            </div>
+
+            <div className="orbit-dot dot-one"></div>
+            <div className="orbit-dot dot-two"></div>
+            <div className="orbit-dot dot-three"></div>
+          </div>
         </div>
 
-       
-        <button className="register-button" type="submit"
-        onClick={() => console.log("Button clicked")}
-        >
-          Create Account
-        </button>
-        
-      </form>
-  )
+        <footer className="secure-visual-footer">
+          <span>© 2026 SecureFin</span>
+          <span>Banking without boundaries.</span>
+        </footer>
+      </section>
+
+      {/* RIGHT REGISTRATION PANEL */}
+      <main className="secure-auth-main register-auth-main">
+
+        <header className="mobile-brand">
+          <div className="secure-brand-mark">S</div>
+          <span>secure<span className="brand-highlight">fin</span></span>
+        </header>
+
+        <div className="secure-register-card">
+
+          <div className="secure-register-heading">
+            <span className="secure-eyebrow">GET STARTED</span>
+            <h2>Create your account</h2>
+            <p>Join SecureFin and take control of your finances.</p>
+          </div>
+
+          <form onSubmit={handleSubmit}>
+
+            <div className="secure-field">
+              <label htmlFor="register-name">Full name</label>
+              <input
+                id="register-name"
+                type="text"
+                placeholder="Enter your full name"
+                value={userName}
+                onChange={(e) => setUserName(e.target.value)}
+                autoComplete="name"
+                required
+              />
+            </div>
+
+            <div className="secure-field">
+              <label htmlFor="register-email">Email address</label>
+              <input
+                id="register-email"
+                type="email"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                autoComplete="email"
+                required
+              />
+            </div>
+
+            <div className="secure-field">
+              <label htmlFor="register-password">Password</label>
+              <div className="secure-password-wrapper">
+                <input
+                  id="register-password"
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder="Create a password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="new-password"
+                  required
+                />
+                <button
+                  type="button"
+                  className="register-password-toggle"
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  <img src={showPassword ? eyeSlash : eyeIcon} alt="" />
+                </button>
+              </div>
+            </div>
+
+            <div className="secure-field">
+              <label htmlFor="confirm-password">Confirm password</label>
+              <div className="secure-password-wrapper">
+                <input
+                  id="confirm-password"
+                  type={showPassword2 ? 'text' : 'password'}
+                  placeholder="Confirm your password"
+                  value={password2}
+                  onChange={(e) => setPassword2(e.target.value)}
+                  autoComplete="new-password"
+                  required
+                />
+                <button
+                  type="button"
+                  className="register-password-toggle"
+                  onClick={() => setShowPassword2(!showPassword2)}
+                  aria-label={showPassword2 ? 'Hide password' : 'Show password'}
+                >
+                  <img src={showPassword2 ? eyeSlash : eyeIcon} alt="" />
+                </button>
+              </div>
+            </div>
+
+            <div className="register-terms">
+              <input type="checkbox" id="register-terms" required />
+              <label htmlFor="register-terms">
+                I agree to the{' '}
+                <Link to="/" className="secure-text-link">
+                  Terms & Conditions
+                </Link>
+              </label>
+            </div>
+
+            {error && (
+              <p className="secure-error" role="alert">{error}</p>
+            )}
+
+            <button
+              className="secure-submit"
+              type="submit"
+              disabled={loading}
+            >
+              {loading ? 'Creating account...' : 'Create Account'}
+              {!loading && <span className="submit-arrow">→</span>}
+            </button>
+
+          </form>
+
+          <div className="secure-register-prompt">
+            Already have an account?
+            <Link to="/">Sign in</Link>
+          </div>
+
+          <div className="secure-login-divider"></div>
+
+          <div className="secure-security-info">
+            <span className="security-symbol">♧</span>
+            Your information is protected with secure authentication.
+          </div>
+
+        </div>
+
+        <footer className="secure-main-footer">
+          © 2026 SecureFin. All rights reserved.
+        </footer>
+
+      </main>
+    </div>
+  );
 }
 
 export default RegisterPage;

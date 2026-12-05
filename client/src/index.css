@@ -63,11 +63,10 @@ body {
 }
 
 #root {
-  max-width: 100%;  
-  text-align: center;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
   box-sizing: border-box;
 }
 
