@@ -7,6 +7,12 @@ const userSchema = new mongoose.Schema({
     trim: true
   },
 
+  accountNumber: {
+    type: String,
+    unique: true,
+    required: true
+  },
+
   email: {
     type: String,
     required: true,

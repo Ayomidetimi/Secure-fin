@@ -4,9 +4,21 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { verifyToken } from "./middleware/verifyToken.js";
 import loginLimiter from "./middleware/loginLimiter.js";
+import { randomInt } from "crypto";
 
 
 const router = express.Router();
+const generateAccountNumber = async () => {
+  let accountNumber;
+  let existingUser;
+
+  do {
+    accountNumber = randomInt(1000000000, 10000000000).toString();
+    existingUser = await User.findOne({ accountNumber });
+  } while (existingUser);
+
+  return accountNumber;
+};
 
 router.post("/register", async (req, res) => {
 
@@ -42,8 +54,11 @@ router.post("/register", async (req, res) => {
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
+    const accountNumber = await generateAccountNumber();
+
     const newUser = new User({
       username: userName,
+      accountNumber,
       email: normalizedEmail,
       password: hashedPassword,
     });
