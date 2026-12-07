@@ -63,7 +63,11 @@ router.post("/register", async (req, res) => {
       password: hashedPassword,
     });
     await newUser.save();
-    res.status(201).json({ status: "success", message: "User created successfully" })
+    res.status(201).json({ 
+      status: "success", 
+      message: "User created successfully" ,
+      accountNumber: newUser.accountNumber
+    })
 
   } catch (error) {
     console.error(error);
