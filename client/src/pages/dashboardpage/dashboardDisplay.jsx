@@ -1,16 +1,56 @@
+
 import EyeSolidIcon from '../../assets/eye-solid-full.svg';
 import EyeSlashIcon from '../../assets/eye-slash-icon.png';
 import NairaIcon from '../../assets/naira-icon.svg';
-import { useState } from 'react';
-import './dashboardDisplay.css'
+import { useState, useEffect } from 'react';
+import axios from 'axios';
+import './dashboardDisplay.css';
 
 function DashboardDisplay() {
-
-  const [viewBalance, setViewBlance] = useState(true)
+  const [viewBalance, setViewBalance] = useState(true);
+  const [accountNumber, setAccountNumber] = useState('');
+  const [copied, setCopied] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   const seeBalance = () => {
-    setViewBlance(!viewBalance)
-  }
+    setViewBalance(!viewBalance);
+  };
+
+  useEffect(() => {
+    const getAccountDetails = async () => {
+      try {
+        const response = await axios.get(
+          'http://localhost:3000/auth/dashboard',
+          { withCredentials: true }
+        );
+
+        setAccountNumber(response.data.user.accountNumber);
+      } catch (err) {
+        setError(
+          err.response?.data?.message ||
+          'Unable to load account details'
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    getAccountDetails();
+  }, []);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(accountNumber);
+      setCopied(true);
+
+      setTimeout(() => {
+        setCopied(false);
+      }, 2000);
+    } catch {
+      setError('Unable to copy account number');
+    }
+  };
 
   return (
     <div className="dashboard-display-container">
@@ -65,8 +105,32 @@ function DashboardDisplay() {
         <div className="add-money">Add Money</div>
         <div className="send-money">Send Money</div>
       </div>
+
+      <div className="dashboard-account-number">
+        <div className="account-number-details">
+          <p>My Account Number</p>
+
+          {loading ? (
+            <span>Loading...</span>
+          ) : error ? (
+            <span>{error}</span>
+          ) : (
+            <strong>{accountNumber}</strong>
+          )}
+        </div>
+
+        {!loading && accountNumber && (
+          <button
+            type="button"
+            className="dashboard-copy-button"
+            onClick={handleCopy}
+          >
+            {copied ? '✓ Copied!' : 'Copy'}
+          </button>
+        )}
+      </div>
     </div>
-  )
+  );
 }
 
 export default DashboardDisplay;

@@ -1,3 +1,4 @@
+
 .dashboard-display-container {
   position: relative;
   isolation: isolate;
@@ -188,12 +189,70 @@
   outline-offset: 3px;
 }
 
+.dashboard-account-number {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  width: 100%;
+  max-width: 390px;
+  padding: 12px 15px;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 11px;
+  background: rgb(255 255 255 / 10%);
+}
+
+.account-number-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.account-number-details p {
+  margin: 0;
+  color: rgb(255 255 255 / 72%);
+  font-size: 11px;
+}
+
+.account-number-details strong {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  overflow-wrap: anywhere;
+}
+
+.account-number-details span {
+  color: #fff;
+  font-size: 12px;
+}
+
+.dashboard-copy-button {
+  flex-shrink: 0;
+  padding: 8px 13px;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 7px;
+  background: #fff;
+  color: #4435ad;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.dashboard-copy-button:hover {
+  background: #f2efff;
+  transform: translateY(-1px);
+}
+
+.dashboard-copy-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
 
 @media (max-width: 480px) {
-  .right-display {
-    gap: 8px;
-  }
-
   .dashboard-display-container {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -213,11 +272,16 @@
 
   .right-display {
     flex-wrap: wrap;
+    gap: 8px;
   }
 
   .add-money,
   .send-money {
     padding: 9px 13px;
+  }
+
+  .dashboard-account-number {
+    max-width: 100%;
   }
 }
 
@@ -228,5 +292,22 @@
 
   .amount p {
     font-size: 28px;
+  }
+
+  .account-number-details strong {
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+
+  .dashboard-copy-button {
+    padding: 8px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .add-money,
+  .send-money,
+  .dashboard-copy-button {
+    transition: none;
   }
 }

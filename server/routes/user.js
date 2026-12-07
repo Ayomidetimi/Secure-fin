@@ -120,12 +120,34 @@ router.post("/login", loginLimiter, async (req, res) => {
 
 })
 
-router.get("/dashboard", verifyToken, (req, res) => {
-  return res.json({
-    status: "success",
-    message: "Welcome to SecureFin dashboard",
-    userId: req.user.userId
-  });
+router.get("/dashboard", verifyToken, async (req, res) => {
+  try {
+    const user = await User.findById(req.user.userId)
+      .select("username accountNumber balance");
+
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found"
+      });
+    }
+
+    return res.json({
+      status: "success",
+      message: "Welcome to SecureFin dashboard",
+      user: {
+        username: user.username,
+        accountNumber: user.accountNumber,
+        balance: user.balance
+      }
+    });
+
+  } catch (error) {
+    console.error(error);
+
+    return res.status(500).json({
+      message: "Unable to load dashboard"
+    });
+  }
 });
 
 router.post("/logout", (req, res) => {
