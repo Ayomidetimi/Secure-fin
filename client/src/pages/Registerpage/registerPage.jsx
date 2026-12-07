@@ -16,6 +16,21 @@ function RegisterPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [accountNumber, setAccountNumber] = useState('');
+  const [copied, setCopied] = useState(false);
+
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(accountNumber);
+      setCopied(true);
+
+      setTimeout(() => {
+        setCopied(false);
+      }, 2000);
+    } catch{
+      setError('Unable to copy account number. Please copy it manually.');
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -34,6 +49,7 @@ function RegisterPage() {
         { userName, email, password, password2 }
       );
 
+      setCopied(false);
       setAccountNumber(response.data.accountNumber);
     } catch (err) {
       setError(
@@ -108,6 +124,16 @@ function RegisterPage() {
               <h2>Account created successfully!</h2>
               <p>Your SecureFin account number is:</p>
               <h2>{accountNumber}</h2>
+
+              <button
+                type="button"
+                className="account-copy-button"
+                onClick={handleCopy}
+                aria-live="polite"
+              >
+                {copied ? '✓ Copied!' : 'Copy Account Number'}
+              </button>
+
               <p>
                 Keep this number safe. You can use it to receive
                 transfers from other SecureFin users.
