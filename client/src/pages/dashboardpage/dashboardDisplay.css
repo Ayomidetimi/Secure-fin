@@ -1,4 +1,3 @@
-
 .dashboard-display-container {
   position: relative;
   isolation: isolate;
@@ -88,7 +87,7 @@
 .amount p {
   margin: 0;
   color: #fff;
-  font-size: clamp(30px, 3.2vw, 42px);
+  font-size: clamp(18px, 3.2vw, 42px);
   font-weight: 700;
   letter-spacing: -1.2px;
   white-space: nowrap;
@@ -96,7 +95,7 @@
 
 .hide-balance {
   color: #fff;
-  font-size: 30px;
+  font-size: clamp(18px, 2.5vw, 30px);
   letter-spacing: 5px;
   flex-shrink: 0;
 }
@@ -151,9 +150,11 @@
 }
 
 .right-display {
+  position: absolute;
+  right: 34px;
+  bottom: 30px;
   display: flex;
   align-items: center;
-  flex-shrink: 0;
   gap: 12px;
 }
 
@@ -191,7 +192,7 @@
 
 @media (max-width: 480px) {
   .dashboard-display-container {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 20px;
     min-height: 0;
     margin-bottom: 24px;
