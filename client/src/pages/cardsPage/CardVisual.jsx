@@ -19,7 +19,7 @@ function CardVisual({ variant = 'preview', theme = 'violet', frozen = false, sho
           <div className="card-preview-orbit" aria-hidden="true" />
           <div className="card-preview-footer">
             <span>SECUREFIN DEBIT</span>
-            <span className="card-preview-network">VISA</span>
+            <span className="card-preview-network">VIS</span>
           </div>
         </>
       ) : (
